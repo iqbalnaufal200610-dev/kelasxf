@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KELAS XF-SMA NEGERI 1 CILEDUG</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --accent-color: #e74c3c;
+            --light-color: #f9f9f9;
+            --dark-color: #333;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            margin-right: 15px;
+        }
+
+        .logo-text h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .logo-text p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.9)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+
+        .cta-button:hover {
+            background-color: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--secondary-color);
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 4px;
+            background-color: var(--primary-color);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* About Section */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .about-img {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s;
+        }
+
+        .about-img img:hover {
+            transform: scale(1.05);
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        /* Students Section */
+        .students-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .student-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .student-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .student-img {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .student-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .student-card:hover .student-img img {
+            transform: scale(1.1);
+        }
+
+        .student-info {
+            padding: 20px;
+        }
+
+        .student-info h3 {
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+        }
+
+        .student-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Schedule Section */
+        .schedule-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #f0f7ff;
+        }
+
+        /* Gallery Section */
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            height: 250px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            position: relative;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 15px;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .footer-section p {
+            margin-bottom: 10px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .about-img, .about-text {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo {
+                margin-bottom: 20px;
+            }
+            
+            nav ul {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            nav ul li {
+                margin: 5px 10px;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 20px;
+                right: 20px;
+            }
+            
+            nav ul {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                background-color: var(--secondary-color);
+                position: absolute;
+                top: 100%;
+                left: 0;
+                padding: 20px;
+                z-index: 100;
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 10px 0;
+            }
+            
+            .hero {
+                padding: 50px 0;
+            }
+            
+            section {
+                padding: 40px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <div class="logo-text">
+                    <h1>KELAS XF</h1>
+                    <p>SMA NEGERI 1 CILEDUG</p>
+                </div>
+            </div>
+            <div class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#about">Tentang Kelas</a></li>
+                    <li><a href="#students">Siswa</a></li>
+                    <li><a href="#schedule">Jadwal</a></li>
+                    <li><a href="#gallery">Galeri</a></li>
+                    <li><a href="#contact">Kontak</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>SELAMAT DATANG DI KELAS XF</h2>
+            <p>Kelas dengan semangat belajar tinggi, kreativitas tanpa batas, dan persahabatan yang kuat. Bersama kita raih prestasi untuk masa depan yang gemilang!</p>
+            <a href="#about" class="cta-button">Kenali Kelas Kami</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>Tentang Kelas</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-img">
+                    <img src="d:\WhatsApp Image 2026-02-03 at 15.46.40.jpeg">
+                </div>
+                <div class="about-text">
+                    <h3>KELAS XF </h3>
+                    <p>Kelas XF adalah APA YA </p>
+                    <p>Dengan jumlah 41 siswa yang terdiri dari 26 perempuan dan 15 laki-laki, kami memiliki semangat belajar yang tinggi dan selalu berusaha untuk mencapai prestasi terbaik.</p>
+                    <p>Visi kami: "Menjadi kelas yang berprestasi, berkarakter, dan berkontribusi untuk kemajuan bangsa."</p>
+                    <p>Misi kami: Meningkatkan kualitas pembelajaran, mengembangkan bakat dan minat siswa, serta membangun karakter yang kuat dan bermoral.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Students Section -->
+    <section id="students" style="background-color: #f0f7ff;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Siswa Berprestasi</h2>
+            </div>
+            <div class="students-container">
+                <!-- Student cards will be generated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule Section -->
+    <section id="schedule">
+        <div class="container">
+            <div class="section-title">
+                <h2>Jadwal Pelajaran</h2>
+            </div>
+            <div class="schedule-container">
+                <table>
+                    <thead id="schedule-header">
+                        <!-- Headers will be generated by JavaScript -->
+                    </thead>
+                    <tbody id="schedule-body">
+                        <!-- Schedule rows will be generated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" style="background-color: #f9f9f9;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Galeri Kelas</h2>
+            </div>
+            <div class="gallery-container">
+                <!-- Gallery items will be generated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Kontak Kelas</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Jl.Siliwangi No.151 Jatiseeng Kidul Kec.Ciledug Kab.Cirebon</p>
+                    <p><i class="fas fa-phone"></i> 123456789</p>
+                    <p><i class="fas fa-envelope"></i> xiiipa1@sman1majujaya.sch.id</p>
+                    <p><i class="fas fa-user-tie"></i> Wali Kelas: Ibu Sri Lugianty S.pd</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Tautan Cepat</h3>
+                    <p><a href="#home" style="color: white; text-decoration: none;">Beranda</a></p>
+                    <p><a href="#about" style="color: white; text-decoration: none;">Tentang Kelas</a></p>
+                    <p><a href="#students" style="color: white; text-decoration: none;">Siswa Berprestasi</a></p>
+                    <p><a href="#schedule" style="color: white; text-decoration: none;">Jadwal Pelajaran</a></p>
+                    <p><a href="#gallery" style="color: white; text-decoration: none;">Galeri Kelas</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Ikuti Kami</h3>
+                    <p>Ikuti media sosial kami untuk mendapatkan informasi terbaru tentang kegiatan kelas.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-instagram"></i></a> 
+                       
+                        
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy;2025 KELAS XF - SMA NEGERI 1 CILEDUG. Semua Hak Dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('show');
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('#navMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('show');
+            });
+        });
+        
+        // Students data
+        const students = [
+            
+            { name: "Dimas Aryadi", position: "RANKING 2 SEMESTER 1", image: "d:\WhatsApp Image 2026-02-03 at 15.27.27.jpeg"},
+            
+        ];
+        
+        // Schedule data - simplified for easy editing (2D array format)
+        const schedule = [
+            ["Senin", "SENI BUDAYA", "BIOLOGI", "PKN", "BIMBINGAN KONSELING", "SOSIOLOGI"],
+            ["Selasa", "B.SUNDA", "B.INDONESIA", "FISIKA", "SEJARAH"],
+            ["Rabu", "MATEMATIKA", "SOSIOLOGI", "GEOGRAFI", "KIMIA"],
+            ["Kamis", "EKONOMI", "MATEMATIKA", "INFORMATIKA", "B.INGGRIS"],
+            ["Jumat", "PJOK", "B.INDONESIA", "AGAMA"]
+        ];
+        
+        // Gallery data
+        const gallery = [
+            { title: "Studi Lapangan ke Kebun Raya", image: "https://images.unsplash.com/photo-1546410531-bb4caa6b424d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+             {
+                    title: "Presentasi Proyek Sains", image: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+                }
+            
+                ,
+                {
+                title: "Kegiatan Bakti Sosial", image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+            }
+            
+            ,
+            {
+            title: "Eksperimen di Lab Kimia", image: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+            }
+            
+            ,
+            {
+            title: "Diskusi Kelompok", image: "https://images.unsplash.com/photo-1542744095-fcf48d80b0fd?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+            }
+            
+            ,
+            {
+            title: "Perayaan Hari Pendidikan", image: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+            }
+            
+            ];
+            
+            // Generate student cards
+            const studentsContainer = document.querySelector('.students-container');
+
+            students.forEach(student => {
+                const studentCard = document.createElement('div');
+                studentCard.className = 'student-card';
+
+                studentCard.innerHTML = `
+                    <div class="student-img">
+                        <img src="${student.image}" alt="${student.name}">
+                    </div>
+                    <div class="student-info">
+                        <h3>${student.name}</h3>
+                        <p>${student.position}</p>
+                    </div>
+                `;
+
+                studentsContainer.appendChild(studentCard);
+            });
+            
+            // Generate schedule table - ultra-simplified dynamic generation
+            const scheduleHeader = document.getElementById('schedule-header');
+            const scheduleBody = document.getElementById('schedule-body');
+
+            // Generate header dynamically
+            let headerHTML = '<tr><th>Hari</th>';
+            for (let i = 1; i < schedule[0].length; i++) {
+                headerHTML += `<th>Pelajaran ${i}</th>`;
+            }
+            headerHTML += '</tr>';
+            scheduleHeader.innerHTML = headerHTML;
+
+            // Generate body dynamically
+            let bodyHTML = '';
+            schedule.forEach(day => {
+                bodyHTML += '<tr>';
+                day.forEach((subject, index) => {
+                    if (index === 0) {
+                        bodyHTML += `<td><strong>${subject}</strong></td>`;
+                    } else {
+                        bodyHTML += `<td>${subject}</td>`;
+                    }
+                });
+                bodyHTML += '</tr>';
+            });
+            scheduleBody.innerHTML = bodyHTML;
+            
+            // Generate gallery items
+            const galleryContainer=document.querySelector('.gallery-container');
+            
+            gallery.forEach(item=> {
+                    const galleryItem=document.createElement('div');
+                    galleryItem.className='gallery-item';
+            
+                    galleryItem.innerHTML=` <img src="${item.image}" alt="${item.title}" > <div class="gallery-overlay" > <p>$ {
+                        item.title
+                    }
+            
+                    </p> </div> `;
+                    galleryContainer.appendChild(galleryItem);
+                });
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor=> {
+                    anchor.addEventListener('click', function(e) {
+                            e.preventDefault();
+            
+                            const targetId=this.getAttribute('href');
+                            if (targetId==='#') return;
+            
+                            const targetElement=document.querySelector(targetId);
+            
+                            if (targetElement) {
+                                window.scrollTo({
+                                    top: targetElement.offsetTop - 80,
+                                    behavior: 'smooth'
+                                });
+                        }
+                    });
+            });
+            </script></body></html>
